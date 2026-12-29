@@ -10,12 +10,9 @@ network diagram, my configuration and proof that it works.
 **Contact: ** https://www.linkedin.com/in/chrispin-obudho-170b03195/ | chrispinobudho@gmail.com
 
 ## Start here
-- Viewing Routers Segment Broadcast Domains(labs/folder-name/): 
-Description: Showing how Layer 3 Routers divide broadcast domains and Switches extend broadcast domains
-
-- [Lab name](labs/folder-name/): [one line on what it shows]
+- [Viewing Routers Segment Broadcast Domains](labs/segmenting-broadcast-domains/): Shows how Layer 3 routers divide broadcast domains and switches extend them.
 
 ## All labs
 | Lab | Skills shown | Status |
 |---|---|---|
-| [VLANs and Trunking](labs/02-vlans-trunking/) | VLANs, 802.1Q, inter-VLAN routing | [Complete / In progress]
+| [Viewing Routers Segment Broadcast Domains](labs/segmenting-broadcast-domains/) | VLANs, 802.1Q, inter-VLAN routing | In progress |
