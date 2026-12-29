@@ -15,4 +15,4 @@ network diagram, my configuration and proof that it works.
 ## All labs
 | Lab | Skills shown | Status |
 |---|---|---|
-| [Viewing Routers Segment Broadcast Domains](labs/segmenting-broadcast-domains/) | VLANs, 802.1Q, inter-VLAN routing | In progress |
+| [Viewing Routers Segment Broadcast Domains](labs/segmenting-broadcast-domains/) | Viewing how outbound packets are broadcasted differently by switches and routers | Complete |
