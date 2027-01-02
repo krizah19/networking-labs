@@ -1,0 +1,392 @@
+annotations:
+  - border_color: '#00000000'
+    border_style: solid
+    color: '#808080FF'
+    rotation: 0
+    text_bold: false
+    text_content: 172.16.10.0/24
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    shadow_enabled: false
+    shadow_color: '#808080FF'
+    shadow_distance: 6
+    shadow_blur: 6
+    shadow_angle: 45
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -300.0
+    y1: 240.0
+    z_index: 1
+  - border_color: '#808080FF'
+    border_radius: 20
+    border_style: solid
+    color: '#FFFFFFFF'
+    rotation: 0
+    thickness: 1
+    type: rectangle
+    x1: 40.0
+    y1: -40.0
+    x2: 360.0
+    y2: 260.0
+    z_index: 0
+  - border_color: '#00000000'
+    border_style: solid
+    color: '#808080FF'
+    rotation: 0
+    text_bold: false
+    text_content: 172.16.20.0/24
+    text_font: monospace
+    text_italic: false
+    text_size: 12
+    shadow_enabled: false
+    shadow_color: '#808080FF'
+    shadow_distance: 6
+    shadow_blur: 6
+    shadow_angle: 45
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: 100.0
+    y1: 240.0
+    z_index: 2
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname router1
+          no ip domain lookup
+          username cisco privilege 15 secret cisco
+          ip routing
+          interface GigabitEthernet0/0
+           ip address 172.16.10.1 255.255.255.0
+           no shutdown
+          interface GigabitEthernet0/1
+           ip address 172.16.20.1 255.255.255.0
+           no shutdown
+          line con 0
+           login local
+          line vty 0 4
+           login local
+           transport input all
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: router1
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -200
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname access-sw1
+          no ip domain lookup
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: access-sw1
+    node_definition: iosvl2
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname access-sw2
+          no ip domain lookup
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: access-sw2
+    node_definition: iosvl2
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 200
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname H1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+          # configure interface
+          ifconfig eth0 172.16.10.11 netmask 255.255.255.0 up
+          route add default gw 172.16.10.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: H1
+    node_definition: desktop
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -300
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname H2
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+          # configure interface
+          ifconfig eth0 172.16.10.21 netmask 255.255.255.0 up
+          route add default gw 172.16.10.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: H2
+    node_definition: desktop
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -100
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname H3
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+          # configure interface
+          ifconfig eth0 172.16.20.31 netmask 255.255.255.0 up
+          route add default gw 172.16.20.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: H3
+    node_definition: desktop
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 100
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname H4
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+          # configure interface
+          ifconfig eth0 172.16.20.41 netmask 255.255.255.0 up
+          route add default gw 172.16.20.1
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: H4
+    node_definition: desktop
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 300
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n1
+    n2: n0
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: access-sw1-GigabitEthernet0/0<->router1-GigabitEthernet0/0
+  - id: l1
+    n1: n2
+    n2: n0
+    i1: i1
+    i2: i2
+    conditioning: {}
+    label: access-sw2-GigabitEthernet0/0<->router1-GigabitEthernet0/1
+  - id: l2
+    n1: n3
+    n2: n1
+    i1: i0
+    i2: i2
+    conditioning: {}
+    label: H1-eth0<->access-sw1-GigabitEthernet0/1
+  - id: l3
+    n1: n4
+    n2: n1
+    i1: i0
+    i2: i3
+    conditioning: {}
+    label: H2-eth0<->access-sw1-GigabitEthernet0/2
+  - id: l4
+    n1: n5
+    n2: n2
+    i1: i0
+    i2: i2
+    conditioning: {}
+    label: H3-eth0<->access-sw2-GigabitEthernet0/1
+  - id: l5
+    n1: n6
+    n2: n2
+    i1: i0
+    i2: i3
+    conditioning: {}
+    label: H4-eth0<->access-sw2-GigabitEthernet0/2
+lab:
+  description: CCNA ACL tutorial topology with two subnets, one router, two switches,
+    and four hosts.
+  notes: ''
+  title: CCNA Intro to ACL Topology
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.2
